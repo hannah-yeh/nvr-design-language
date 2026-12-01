@@ -1,15 +1,24 @@
-// 側邊欄選單清單（主頁 NVR Brand 不在這裡，點 logo 就會回到主頁）
-// 要新增、刪除或調整頁面順序，只要改這裡就好
-// label：選單上顯示的文字
-// href：頁面網址（不用加 /nvr-design-language，Next.js 會自動加）
+// 側邊欄選單和主頁方塊共用的清單，順序就是選單順序；cover 不填會顯示黑底
+import type { StaticImageData } from "next/image";
+import logoCover from "@/assets/covers/logo.webp";
+import typographyCover from "@/assets/covers/typography.webp";
+import resourcesCover from "@/assets/covers/resources.webp";
+import vrCover from "@/assets/covers/vr.webp";
 
-export const navItems = [
-  { label: "Logo", href: "/logo" },
+type NavItem = { label: string; href: string; cover?: StaticImageData };
+
+export const navItems: NavItem[] = [
+  { label: "Logo", href: "/logo", cover: logoCover },
   { label: "Colors", href: "/colors" },
-  { label: "Typography", href: "/typography" },
-  { label: "VR_", href: "/vr" },
+  { label: "Typography", href: "/typography", cover: typographyCover },
+  { label: "VR_", href: "/vr", cover: vrCover },
   { label: "Social Media", href: "/social-media" },
   { label: "Application", href: "/application" },
   { label: "Graphic Patterns", href: "/graphic-patterns" },
-  { label: "Resources", href: "/resources" },
+  { label: "Resources", href: "/resources", cover: resourcesCover },
+];
+
+// 只出現在主頁方塊、不在側邊欄的項目，排在 navItems 後面；http 開頭的外部連結會另開新分頁
+export const homeOnlyTiles: NavItem[] = [
+  { label: "?", href: "https://youtu.be/ZZ5LpwO-An4?si=L8B1zNLyYEN7gKOP" },
 ];

@@ -3,48 +3,52 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import logo from "@/assets/logo/nvr-logo_nvr-horizontal-zh-en.svg";
+import { useParams, usePathname } from "next/navigation";
+import logo from "@/public/downloads/logo/nvr-logo_nvr-horizontal-zh-en.svg";
 import menuPattern from "@/assets/images/menu-active-pattern.svg";
 import { navItems } from "@/data/nav";
+import { withLang } from "@/lib/i18n";
 
-// 把網址最後的「/」去掉，方便比對（例如 "/logo/" 和 "/logo" 視為同一頁）
 function normalize(path: string) {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
 
-/* ---------- 側邊欄內容（電腦版和手機滑出選單共用） ---------- */
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+// switchLang("/zh/logo", "en") → "/en/logo"
+function switchLang(pathname: string, newLang: string) {
+  return pathname.replace(/^\/[^/]+/, `/${newLang}`);
+}
+
+// 側邊欄內容（電腦版和手機滑出選單共用；手機版上方選單列已有 logo，所以不放）
+function SidebarContent({ onNavigate, showLogo = true }: { onNavigate?: () => void; showLogo?: boolean }) {
   const pathname = normalize(usePathname());
+  const { lang } = useParams<{ lang: string }>();
 
   return (
-    // 側邊欄文字：text-body（16px）＋ tracking-nvr（字距 16%）＋ font-semibold（半粗體）
     // 注意：font-semibold 要直接加在文字上，加在外層不會生效
-    <div className="flex h-full flex-col">
-      {/* Logo：點了回主頁 */}
-      <Link href="/" onClick={onNavigate} className="block px-6 pt-14">
-        <Image src={logo} alt="NVR 陽明交大方程式賽車隊" className="h-11 w-auto" loading="eager" />
-      </Link>
+    <div className="flex h-full flex-col font-en">
+      {showLogo && (
+        <Link href={withLang(lang, "/")} onClick={onNavigate} className="block px-6 pt-14">
+          <Image src={logo} alt="NVR 陽明交大方程式賽車隊" className="h-11 w-auto" loading="eager" />
+        </Link>
+      )}
 
-      {/* 選單（mt-24：logo 到選單的距離 96px） */}
-      <nav className="mt-24">
+      <nav className={showLogo ? "mt-24" : "mt-20"}>
         <ul>
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const href = withLang(lang, item.href);
+            const isActive = pathname === href;
             return (
               <li key={item.href}>
                 <Link
-                  href={item.href}
+                  href={href}
                   onClick={onNavigate}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative flex h-12 items-center overflow-hidden border-l-4 pl-8 text-body font-semibold tracking-nvr transition-colors ${
                     isActive
-                      ? // 目前頁面：粉紅左邊條 + 灰底由左往右漸漸變透明 + 白字
-                        "border-pink bg-linear-to-r from-surface to-surface/0 text-white"
-                      : "border-transparent text-gray hover:bg-surface/50" // 其他頁面：灰字
+                      ? "border-pink bg-linear-to-r from-surface to-surface/0 text-white"
+                      : "border-transparent text-gray hover:bg-surface/50"
                   }`}
                 >
-                  {/* 目前頁面：右邊尾端的格紋裝飾圖案 */}
                   {isActive && (
                     <Image
                       src={menuPattern}
@@ -53,7 +57,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto"
                     />
                   )}
-                  {/* relative：讓文字疊在圖案上面 */}
                   <span className="relative">{item.label}</span>
                 </Link>
               </li>
@@ -62,20 +65,29 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </ul>
       </nav>
 
-      {/* 地球圖示（語言切換，目前只是裝飾）：品牌灰調淡到 60%，比選單文字更暗 */}
-      <div className="mt-auto px-6 pb-8 pt-12 text-gray/60">
-        <LanguageIcon />
+      {/* 語言切換：切到同一頁的另一種語言；電腦版小字滑鼠移上去才出現 */}
+      <div className="mt-auto px-6 pb-8 pt-12">
+        <Link
+          href={switchLang(pathname, lang === "zh" ? "en" : "zh")}
+          onClick={onNavigate}
+          lang={lang === "zh" ? "en" : "zh-Hant"}
+          className="group inline-flex items-center gap-3 text-body font-semibold tracking-nvr text-gray/60 transition-colors hover:text-pink"
+        >
+          <LanguageIcon />
+          <span className="transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
+            {lang === "zh" ? "English" : "中文"}
+          </span>
+        </Link>
       </div>
     </div>
   );
 }
 
-/* ---------- 整個側邊欄（電腦版 + 手機版） ---------- */
 export default function Sidebar() {
-  // 手機選單是否打開
   const [open, setOpen] = useState(false);
+  const { lang } = useParams<{ lang: string }>();
 
-  // 選單打開時：鎖住後面的頁面不能捲動，並且按 Esc 可以關閉
+  // 手機選單打開時：鎖住頁面捲動、按 Esc 關閉
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -89,14 +101,14 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* 電腦版：固定在左邊的黑色側邊欄（螢幕 1024px 以上才顯示） */}
+      {/* 電腦版側邊欄 */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-sidebar overflow-y-auto bg-black lg:block">
         <SidebarContent />
       </aside>
 
-      {/* 手機版：上方黑色選單列（螢幕小於 1024px 才顯示） */}
+      {/* 手機版：上方選單列、遮罩、從右側滑出的選單 */}
       <header className="sticky top-0 z-30 flex h-topbar items-center justify-between bg-black px-gutter lg:hidden">
-        <Link href="/">
+        <Link href={withLang(lang, "/")}>
           <Image src={logo} alt="NVR 陽明交大方程式賽車隊" className="h-6 w-auto" loading="eager" />
         </Link>
         <button
@@ -110,7 +122,6 @@ export default function Sidebar() {
         </button>
       </header>
 
-      {/* 手機版：半透明黑色遮罩，點一下關閉選單 */}
       <div
         onClick={() => setOpen(false)}
         className={`fixed inset-0 z-40 bg-black/60 transition-opacity lg:hidden ${
@@ -118,11 +129,10 @@ export default function Sidebar() {
         }`}
       />
 
-      {/* 手機版：從左側滑出的選單 */}
       <aside
         inert={!open}
-        className={`fixed inset-y-0 left-0 z-50 w-sidebar overflow-y-auto bg-black transition-transform duration-300 lg:hidden ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 right-0 z-50 w-sidebar overflow-y-auto bg-black transition-transform duration-300 lg:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <button
@@ -133,13 +143,12 @@ export default function Sidebar() {
         >
           <CloseIcon />
         </button>
-        <SidebarContent onNavigate={() => setOpen(false)} />
+        <SidebarContent onNavigate={() => setOpen(false)} showLogo={false} />
       </aside>
     </>
   );
 }
 
-/* ---------- 圖示 ---------- */
 function MenuIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -156,7 +165,7 @@ function CloseIcon() {
   );
 }
 
-// Google Material Icons 的「language」圖示
+// Google Material Icons「language」
 function LanguageIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
