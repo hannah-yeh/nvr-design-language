@@ -24,7 +24,7 @@ const en = {
       "Use K100 for black text and thin lines. Use rich black for large areas of black so the print comes out deep enough.",
   },
   secondary: { title: "Secondary Colors" },
-  // 順序和 data/colors.ts 的 scales 一樣
+  // 順序和 data/colors.ts 的 grayScale、darkScale 一樣
   scales: {
     title: "Extended Scales",
     items: [

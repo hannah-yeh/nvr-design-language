@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NVR Design Language
 
-## Getting Started
+NYCU Vulpes Racing（陽明交大方程式賽車隊）的品牌識別規範網站：logo、顏色、字體、圖樣、周邊和下載資源都在這裡。
 
-First, run the development server:
+網址：https://hannah-yeh.github.io/nvr-design-language/
+
+## 在自己電腦上預覽
+
+需要先安裝 [Node.js](https://nodejs.org/)。
 
 ```bash
+npm install   # 第一次才需要
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打開 http://localhost:3000/nvr-design-language （網址後面要加 `/nvr-design-language`）。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 上線
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+push 到 `main` 分支，GitHub Actions 會自動建置並部署到 GitHub Pages，大約幾分鐘後更新。
 
-## Learn More
+## 要改內容去哪裡
 
-To learn more about Next.js, take a look at the following resources:
+| 想改的東西 | 檔案 |
+|---|---|
+| 各頁的文字（中英文） | `app/[lang]/<頁面>/page.tsx` 裡的 `en`、`zh` |
+| 色碼 | `data/colors.ts`（`app/globals.css` 也要一起改） |
+| 側邊欄選單、主頁方塊、封面 | `data/nav.ts` |
+| 圖樣 | `data/patterns.ts` |
+| 網站用的圖片 | `assets/`（用 `import` 引入） |
+| 給人下載的檔案 | `public/downloads/` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+設計規則、每個積木怎麼用、部署的注意事項，都寫在 [CLAUDE.md](CLAUDE.md)，修改前請先看過。

@@ -140,8 +140,8 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 | **Typography** | Orbitron、思源黑體、字級層級、中英混排規則 |
 | **VR_** | VR 產生器（特殊功能頁） |
 | **Social Media** | 貼文模板 |
-| **Application** | 周邊商品、海報、印刷注意事項（CMYK、出血、要給印刷廠什麼格式的檔案） |
-| **Graphic Patterns** | 圖形紋樣（內容待定） |
+| **Application** | 周邊商品、印刷注意事項（海報之後有圖再加） |
+| **Graphic Patterns** | 通用圖樣（棋盤格、V 形）和背景圖騰（斜線條紋、十字格），可換色預覽、複製 SVG、下載 SVG |
 | **Resources** | 字卡、icon（所有下載資源集中處） |
 
 ### 關於 VR_ 產生器
@@ -161,12 +161,13 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 | **外框 Layout** | 左側邊欄（logo、選單、目前頁面用粉紅色標示）＋ 底部 footer（官網按鈕、logo、社群圖示、版權文字） |
 | **封面 Cover** | 每頁最上方固定：照片 ＋ 項目名稱 |
 | **文字段落** | 標題 ＋ 內容，兩種文字大小 |
-| **圖片網格** | 4 種排法：1 張滿版／2 張／3 張／1 大 2 小。間距固定 16px，同一排的圖統一比例並裁切填滿，永遠塞滿內容寬度。手機上變成一欄。點圖可放大 |
+| **圖片網格** | 4 種排法：1 張滿版／2 張／3 張／1 大 2 小。間距固定 16px，同一排的圖統一比例並裁切填滿，永遠塞滿內容寬度。手機上變成一欄。沒有 hover、點圖放大的效果（`components/ImageGrid.tsx`，用法寫在檔案最上面） |
 | **圖文並排** | 左圖右文（或反過來），手機上改成上下排 |
 | **下載卡** | 所有下載資源都長這樣：檔案名稱、格式與大小（例如「SVG · 24 KB」）、圖示區分「直接下載」（向下箭頭）和「開啟外部連結」（鏈條；雲端、Google Fonts）。底色深灰藍 `#24272A`，左邊條粉紅 |
 | **提示框** | 「注意」前面有品牌粉紅的圖示 |
 | **對照卡**（Do／Don't） | 左正確、右錯誤（紅色斜線 `#F30000`），黑底粉紅字、不加框（示範用，例外允許粉紅字）。螢幕 1280px 以上左右並排，較窄時上下排（`components/DoDont.tsx`） |
-| **色票卡** | 色塊 ＋ 下面一行一行的色碼（HEX／RGB／CMYK／PANTONE）。**重點是好複製**：每一行色碼都能單獨點一下複製（色塊本身不能點，避免重複），複製後顯示「已複製」（`components/ColorSwatch.tsx`；延伸色階 `ColorScale.tsx`；單獨一個色碼用 `CopyCode.tsx`）。色碼寫在 `data/colors.ts` |
+| **色票卡** | 色塊 ＋ 下面一行一行的色碼（HEX／RGB／CMYK／PANTONE）。**重點是好複製**：每一行色碼都能單獨點一下複製（色塊本身不能點，避免重複），複製後圖示變成勾勾（`components/ColorSwatch.tsx`；延伸色階 `ColorScale.tsx`；單獨一個色碼用 `CopyCode.tsx`）。色碼寫在 `data/colors.ts` |
+| **圖樣卡** | 上面預覽、下面操作區（深灰藍底、上下粉紅線，跟 VR 產生器一樣）：點色票換色（粉、黑、深灰藍、白；黑配深灰藍底、深灰藍配黑底，其他配黑底），右邊兩個按鈕複製 SVG 程式碼、下載 SVG，都是目前選的顏色（`components/PatternCard.tsx`）。圖樣清單在 `data/patterns.ts`。通用圖樣的 SVG 放 `public/downloads/patterns/`，**要用粉色 #D02E8B 單色畫、無背景**，網頁才換得了色。背景圖騰（可以無限延伸的重複圖案）是程式畫的（`lib/repeatPatterns.ts`，粗細、間距在最上面改），預覽區右上角可切換下載「鋪好的 1920×1080」或「一格」（最小重複單元，給 Illustrator 做圖樣色票） |
 
 
 ### 內容與外觀分開
@@ -174,7 +175,7 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 - 之後只需要改內容檔，不用碰元件
 
 ### 下載檔案放哪裡
-- **放網站裡**（`public/`）：logo SVG／PNG、VR 標準字、icon 等小檔
+- **放網站裡**（`public/`）：logo SVG／PNG、VR 標準字、圖樣 SVG、icon 等小檔
 - **放車隊 Google Drive**（網站只放連結）：簡報模板、AI／PSD 原始檔、照片庫、影片等大檔
 - 字體不另外提供檔案，直接連到 Google Fonts
 - **Logo 下載包（zip）**：`public/downloads/logo/` 裡的 3 個 zip（SVG 原檔包、粉紅 PNG 包、白色 PNG 包）是用 `npm run logo-packages` 從同資料夾的 SVG 自動產生的（腳本在 `scripts/make-logo-packages.mjs`）。**SVG 有新增、刪除或修改時，要重新執行這個指令**，不然下載到的會是舊檔
@@ -193,15 +194,16 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
   - [x] 3-2 側邊欄（含手機版上方選單）
   - [x] 3-3 封面（含滾動視差；照片放 `assets/covers/`）
   - [x] 3-4 Footer（連結在 `data/footer.ts`）
-- [ ] **第 4 步：積木**（改成邊做頁面邊做積木）
+- [x] **第 4 步：積木**（改成邊做頁面邊做積木）
   - [x] 下載卡 `DownloadCard`、提示框 `Notice`、圖文並排 `MediaText`、logo 顯示 `LogoSvg`、NVR 圖標動畫 `NvrMarkAnimated`（做 Logo 頁時完成）
   - [x] 對照卡 `DoDont`（做 Typography 頁時完成）
   - [x] 色票卡 `ColorSwatch`、延伸色階 `ColorScale`、複製色碼 `CopyCode`（做 Colors 頁時完成）
-  - [ ] 圖片網格
+  - [x] 圖樣卡 `PatternCard`（做 Graphic Patterns 頁時完成）
+  - [x] 圖片網格 `ImageGrid`（做 Application 頁時完成）
 - [x] **第 5 步**：完成 Colors 頁
-- [ ] **第 6 步**：其他頁面，依序：~~Logo~~ ✅ → ~~Typography~~ ✅ → Resources（已有直播字卡，icon 等之後補）→ VR 產生器（已完成，去背圖待補）→ 其他頁
+- [ ] **第 6 步**：其他頁面：~~Logo~~ ✅ → ~~Typography~~ ✅ → ~~Graphic Patterns~~ ✅ → ~~Application~~ ✅（海報待補）→ Resources（已有直播字卡，icon 等之後補）→ VR 產生器（已完成，去背圖待補）→ Social Media（只剩這頁是 Coming soon）
 
-主頁（各頁按鈕方塊 ＋「About Our Identity」，`components/PageTiles.tsx`，方塊清單和封面圖在 `data/nav.ts`）、Logo 頁、Colors 頁（色碼在 `data/colors.ts`）、Typography 頁、Resources 頁（直播字卡，下載檔在 `public/downloads/resources/`）、VR_ 頁（車代 logo 生成器）已有正式內容（中英文都有）；其他 3 頁顯示「Coming soon」（`components/ComingSoon.tsx`），做正式頁面時直接替換 `app/[lang]/` 裡該頁的 `page.tsx`。每頁的中英文寫在同一個 `page.tsx` 裡（`const en`、`const zh`），做法可以參考 Logo 頁。
+主頁（各頁按鈕方塊 ＋「About Our Identity」，`components/PageTiles.tsx`，方塊清單和封面圖在 `data/nav.ts`）、Logo 頁、Colors 頁（色碼在 `data/colors.ts`）、Typography 頁、Resources 頁（直播字卡，下載檔在 `public/downloads/resources/`）、VR_ 頁（車代 logo 生成器）、Graphic Patterns 頁（通用圖樣、背景圖騰，`data/patterns.ts`）、Application 頁（周邊商品照片、印刷注意事項；照片在 `assets/images/`）已有正式內容（中英文都有）；其他 1 頁顯示「Coming soon」（`components/ComingSoon.tsx`），做正式頁面時直接替換 `app/[lang]/` 裡該頁的 `page.tsx`。每頁的中英文寫在同一個 `page.tsx` 裡（`const en`、`const zh`），做法可以參考 Logo 頁。
 
 ## 待確認
 

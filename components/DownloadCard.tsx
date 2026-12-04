@@ -5,6 +5,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import DownloadIcon from "@/components/DownloadIcon";
 import { withBasePath } from "@/lib/withBasePath";
 
 type Props = { title: string; className?: string } & (
@@ -51,15 +52,6 @@ export default function DownloadCard({ title, file, href, size, className = "" }
         </span>
       </span>
     </a>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <circle cx="12" cy="12" r="10.25" />
-      <path d="M12 7v9.5M8 12.5l4 4 4-4" />
-    </svg>
   );
 }
 

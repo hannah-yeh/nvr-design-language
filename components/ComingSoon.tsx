@@ -1,4 +1,4 @@
-// 還沒做好的頁面：<ComingSoon title="Colors" image={cover} />
+// 還沒做好的頁面：<ComingSoon title="Social Media" image={cover} />
 import type { StaticImageData } from "next/image";
 import Container from "@/components/Container";
 import Cover from "@/components/Cover";
