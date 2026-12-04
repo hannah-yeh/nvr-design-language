@@ -45,8 +45,8 @@ function SidebarContent({ onNavigate, showLogo = true }: { onNavigate?: () => vo
                   aria-current={isActive ? "page" : undefined}
                   className={`relative flex h-12 items-center overflow-hidden border-l-4 pl-8 text-body font-semibold tracking-nvr transition-colors ${
                     isActive
-                      ? "border-pink bg-linear-to-r from-surface to-surface/0 text-white"
-                      : "border-transparent text-gray hover:bg-surface/50"
+                      ? "border-pink bg-linear-to-r from-slate to-d2 text-white"
+                      : "border-transparent text-g5 hover:bg-d4"
                   }`}
                 >
                   {isActive && (
@@ -71,7 +71,7 @@ function SidebarContent({ onNavigate, showLogo = true }: { onNavigate?: () => vo
           href={switchLang(pathname, lang === "zh" ? "en" : "zh")}
           onClick={onNavigate}
           lang={lang === "zh" ? "en" : "zh-Hant"}
-          className="group inline-flex items-center gap-3 text-body font-semibold tracking-nvr text-gray/60 transition-colors hover:text-pink"
+          className="group inline-flex items-center gap-3 text-body font-semibold tracking-nvr text-g4 transition-colors hover:text-pink"
         >
           <LanguageIcon />
           <span className="transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">

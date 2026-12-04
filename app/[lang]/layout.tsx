@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
-import Intro, { introSeenScript } from "@/components/Intro";
+import Intro from "@/components/Intro";
+import { IntroSeenScript } from "@/components/IntroShell";
 import { orbitron, notoSansTC } from "@/lib/fonts";
 import { locales, htmlLang, isLocale } from "@/lib/i18n";
 
@@ -31,7 +32,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introSeenScript }} />
+        <IntroSeenScript />
       </head>
       <body className="min-h-full flex flex-col">
         <Intro />

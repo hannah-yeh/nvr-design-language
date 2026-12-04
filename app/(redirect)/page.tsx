@@ -1,26 +1,17 @@
-"use client";
-// 網址 /：依瀏覽器語言跳到 /zh 或 /en
-
-import { useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+// 網址 /：跳轉由 layout 的 script 處理；只有瀏覽器關掉 JavaScript 時才顯示這兩個連結
+import { withBasePath } from "@/lib/withBasePath";
 
 export default function RedirectPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    const prefersZh = navigator.languages.some((l) => l.toLowerCase().startsWith("zh"));
-    router.replace(prefersZh ? "/zh" : "/en");
-  }, [router]);
-
   return (
-    <main className="flex min-h-screen items-center justify-center gap-8 text-body">
-      <Link href="/en" className="hover:text-pink">
-        English
-      </Link>
-      <Link href="/zh" lang="zh-Hant" className="hover:text-pink">
-        中文
-      </Link>
-    </main>
+    <noscript>
+      <main className="flex min-h-screen items-center justify-center gap-8 text-body">
+        <a href={withBasePath("/en/")} className="hover:text-pink">
+          English
+        </a>
+        <a href={withBasePath("/zh/")} lang="zh-Hant" className="hover:text-pink">
+          中文
+        </a>
+      </main>
+    </noscript>
   );
 }

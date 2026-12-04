@@ -47,17 +47,34 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 
 ### 顏色
 
+品牌色（括號內是 Tailwind 的名字，例如 `bg-slate`、`text-g5`）：
+
+| 色碼 | 名稱 | 網站上的用途 |
+|---|---|---|
+| `#D02E8B` | 主色・粉（`pink`） | 強調用：選單選中、下載卡左邊條、連結、圖示（含提示框）、大標題。**在深色背景上對比不足，不要用在內文** |
+| `#000000` | 主色・黑（`black`，也是 D1） | 側邊欄背景 |
+| `#24272A` | 輔色・深灰藍（`slate`，也是 G1、D5） | 下載卡、主頁方塊名稱列、footer 官網按鈕、VR 生成器控制區 |
+| `#FFFFFF` | 輔色・白（`white`，也是 G7） | **所有文字**（標題、內文都是白色）。例外：側邊欄選單文字用 G5，目前頁面那一項用白色 |
+| `#FFD100` | 輔色・黃（`yellow`） | 目前網站沒用到 |
+| `#0033A0` | 輔色・藍（`blue`） | 目前網站沒用到。**在黑色、深色背景上對比很低，不要當文字或細線** |
+
+延伸色階（只用規範裡的這幾階，不要自己用透明度疊出中間色；例外：側邊欄選中項右邊的格紋 `assets/images/menu-active-pattern.svg` 維持深灰藍 43% 透明度）：
+
+| 色階 | 色碼 | 網站上的用途 |
+|---|---|---|
+| 深灰藍 → 白（分隔線、次要文字、圖表、圖示） | G1 `#24272A`／G2 `#434649`／G3 `#65676A`／G4 `#898B8D`／G5 `#AFB0B1`／G6 `#D6D7D8`／G7 `#FFFFFF` | G2：VR 選中的按鈕；G3：Typography 展示底線；G4：語言切換；G5：選單文字、footer 分隔線和 ©、過場文字、VR 未選中選項 |
+| 黑 → 深灰藍（深色畫面的層次） | D1 `#000000`／D2 `#090A0A`／D3 `#121415`／D4 `#1B1D20`／D5 `#24272A` | D2：側邊欄選中項的漸層（深灰藍 → D2，越往右越暗）；D3：下載卡、footer 按鈕 hover 漸層（黑 → D3）；D4：側邊欄選單 hover |
+
+網站介面用色（**不列入品牌色**）：
+
 | 色碼 | 用途 |
 |---|---|
-| `#000000` | 側邊欄背景（品牌黑） |
-| `#18191B` | 內容區背景（主頁和所有內頁都一樣） |
-| `#FFFFFF` | **所有文字**（標題、內文都是白色）。例外：側邊欄選單文字用 `#A4A8AA`，目前頁面那一項用白色 |
-| `#D02E8B` | 品牌粉紅。強調用：選單選中、下載卡左邊條、連結、圖示（含提示框）、大標題。**在深色背景上對比不足，不要用在內文** |
-| `#FFD100` | 品牌黃 |
-| `#A4A8AA` | 品牌中性灰 |
-| `#DFE2E8` | 品牌淺灰 |
-| `#2F3237` | 下載卡底色（**網站介面用色，不列入品牌色**） |
-| `#F30000` | 錯誤示範的紅色標記：對照卡的斜線，和 Logo 頁錯誤示範圖同色（**網站介面用色，不列入品牌色**） |
+| `#18191B` | 內容區背景（`surface`，介於 D3 與 D4 之間；主頁和所有內頁都一樣） |
+| `#F30000` | 錯誤示範的紅色標記（`error`）：對照卡的斜線，和 Logo 頁錯誤示範圖同色 |
+
+- 漸層只用四種：深灰藍 → 白、黑 → 深灰藍、黑 → 深灰藍 → 白，以及粉 → 透明（只改透明度，只用在黑色／深色背景或照片上，只當背景裝飾）。黃、藍不做漸層
+- 網頁上畫三個顏色以上的漸層要用 `lib/smoothGradient.ts`，CSS 預設的漸層會在中間色轉折，看起來像斷掉
+- 品牌色的 RGB／CMYK／PANTONE 等完整規範在 Colors 頁，色碼寫在 `data/colors.ts`。**改色碼時，`data/colors.ts` 和 `globals.css` 兩邊都要改**
 
 ### 字體
 
@@ -68,6 +85,7 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
   - 中文句子裡的英文、數字，直接用思源黑體內建的英文，讓整句字寬與粗細一致（中文頁預設字體就是思源黑體，在 `globals.css` 的 `html:lang(zh-Hant) body`）
   - 只有單獨出現的純英文標題或代號才用 Orbitron（加 `font-en` class）：側邊欄、封面標題、下載卡、footer 已經設定好
   - 標題中的 NVR 與車款代號（VR7、VR7.5）可用 Orbitron：段落標題用 `components/Heading.tsx`，會自動處理
+  - 例外：**色碼（HEX、RGB、CMYK 等）一律用思源黑體**（`font-zh`），因為 Orbitron 的 8 和 B 幾乎一樣，容易看錯
   - 中文與英文、數字之間留一個半形空格（例如「下載 NVR Logo 就好」「2008 年」）
 - **字距一律 16%**（`letter-spacing: 0.16em`）
 - 備註：內文長段落在 12% 
@@ -145,10 +163,10 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 | **文字段落** | 標題 ＋ 內容，兩種文字大小 |
 | **圖片網格** | 4 種排法：1 張滿版／2 張／3 張／1 大 2 小。間距固定 16px，同一排的圖統一比例並裁切填滿，永遠塞滿內容寬度。手機上變成一欄。點圖可放大 |
 | **圖文並排** | 左圖右文（或反過來），手機上改成上下排 |
-| **下載卡** | 所有下載資源都長這樣：檔案名稱、格式與大小（例如「SVG · 24 KB」）、圖示區分「直接下載」（向下箭頭）和「開啟外部連結」（鏈條；雲端、Google Fonts）。底色 `#2F3237`，左邊條粉紅 |
+| **下載卡** | 所有下載資源都長這樣：檔案名稱、格式與大小（例如「SVG · 24 KB」）、圖示區分「直接下載」（向下箭頭）和「開啟外部連結」（鏈條；雲端、Google Fonts）。底色深灰藍 `#24272A`，左邊條粉紅 |
 | **提示框** | 「注意」前面有品牌粉紅的圖示 |
 | **對照卡**（Do／Don't） | 左正確、右錯誤（紅色斜線 `#F30000`），黑底粉紅字、不加框（示範用，例外允許粉紅字）。螢幕 1280px 以上左右並排，較窄時上下排（`components/DoDont.tsx`） |
-| **色票卡** | 色塊 ＋ 色碼，點一下複製 |
+| **色票卡** | 色塊 ＋ 下面一行一行的色碼（HEX／RGB／CMYK／PANTONE）。**重點是好複製**：每一行色碼都能單獨點一下複製（色塊本身不能點，避免重複），複製後顯示「已複製」（`components/ColorSwatch.tsx`；延伸色階 `ColorScale.tsx`；單獨一個色碼用 `CopyCode.tsx`）。色碼寫在 `data/colors.ts` |
 
 
 ### 內容與外觀分開
@@ -160,6 +178,7 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 - **放車隊 Google Drive**（網站只放連結）：簡報模板、AI／PSD 原始檔、照片庫、影片等大檔
 - 字體不另外提供檔案，直接連到 Google Fonts
 - **Logo 下載包（zip）**：`public/downloads/logo/` 裡的 3 個 zip（SVG 原檔包、粉紅 PNG 包、白色 PNG 包）是用 `npm run logo-packages` 從同資料夾的 SVG 自動產生的（腳本在 `scripts/make-logo-packages.mjs`）。**SVG 有新增、刪除或修改時，要重新執行這個指令**，不然下載到的會是舊檔
+- **色彩規範 Markdown 檔（給 AI 用）**：Colors 頁最下面的下載檔 `nvr-colors.md` 不放在 `public/`，是建置時由 `app/downloads/colors/nvr-colors.md/route.ts` 自動產生。色碼從 `data/colors.ts` 來，改色碼會自動更新；**Colors 頁的規則文字有改時，`lib/colorsMarkdown.ts` 也要一起改**。旁邊的 PDF（`public/downloads/colors/nvr-colors.pdf`）是 Hannah 用設計軟體做的，**不會自動更新**，色碼或規則有改時要重新匯出
 - **網頁上的 logo**：`components/LogoSvg.tsx` 和側邊欄（`components/Sidebar.tsx`）直接用 `public/downloads/logo/` 的 SVG 來顯示，所以改了 SVG，網頁和下載檔會一起更新。只有 footer 的白色 logo 和 NYCU logo 放在 `assets/logo/`
 - **圖片轉 WebP**：照片用有損壓縮（quality 80）；純色、透明背景的圖（logo、示意圖）用無損（lossless）且不縮放，檔案反而最小；有漸層背景的圖（例如封面）用有損 quality 90，無損會太大
 
@@ -177,11 +196,12 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 - [ ] **第 4 步：積木**（改成邊做頁面邊做積木）
   - [x] 下載卡 `DownloadCard`、提示框 `Notice`、圖文並排 `MediaText`、logo 顯示 `LogoSvg`、NVR 圖標動畫 `NvrMarkAnimated`（做 Logo 頁時完成）
   - [x] 對照卡 `DoDont`（做 Typography 頁時完成）
-  - [ ] 圖片網格、色票卡
-- [ ] **第 5 步**：完成 Colors 頁
+  - [x] 色票卡 `ColorSwatch`、延伸色階 `ColorScale`、複製色碼 `CopyCode`（做 Colors 頁時完成）
+  - [ ] 圖片網格
+- [x] **第 5 步**：完成 Colors 頁
 - [ ] **第 6 步**：其他頁面，依序：~~Logo~~ ✅ → ~~Typography~~ ✅ → Resources（已有直播字卡，icon 等之後補）→ VR 產生器（已完成，去背圖待補）→ 其他頁
 
-主頁（各頁按鈕方塊 ＋「About Our Identity」，`components/PageTiles.tsx`，方塊清單和封面圖在 `data/nav.ts`）、Logo 頁、Typography 頁、Resources 頁（直播字卡，下載檔在 `public/downloads/resources/`）、VR_ 頁（車代 logo 生成器）已有正式內容（中英文都有）；其他 4 頁顯示「Coming soon」（`components/ComingSoon.tsx`），做正式頁面時直接替換 `app/[lang]/` 裡該頁的 `page.tsx`。每頁的中英文寫在同一個 `page.tsx` 裡（`const en`、`const zh`），做法可以參考 Logo 頁。
+主頁（各頁按鈕方塊 ＋「About Our Identity」，`components/PageTiles.tsx`，方塊清單和封面圖在 `data/nav.ts`）、Logo 頁、Colors 頁（色碼在 `data/colors.ts`）、Typography 頁、Resources 頁（直播字卡，下載檔在 `public/downloads/resources/`）、VR_ 頁（車代 logo 生成器）已有正式內容（中英文都有）；其他 3 頁顯示「Coming soon」（`components/ComingSoon.tsx`），做正式頁面時直接替換 `app/[lang]/` 裡該頁的 `page.tsx`。每頁的中英文寫在同一個 `page.tsx` 裡（`const en`、`const zh`），做法可以參考 Logo 頁。
 
 ## 待確認
 
@@ -189,7 +209,7 @@ NYCU Vulpes Racing（NVR，陽明交大方程式賽車隊）的品牌識別規�
 
 ## 已決定
 
-- **網站語言**：中英雙語。網址第一層是語言：英文 `/en/…`、中文 `/zh/…`（所有頁面放在 `app/[lang]/`，語言設定在 `lib/i18n.ts`）。打開 `/` 會依瀏覽器語言自動跳到 `/zh` 或 `/en`（`app/(redirect)/`）。網站內的連結要用 `withLang()` 加上語言。側邊欄的地球圖示之後做成語言切換
+- **網站語言**：中英雙語。網址第一層是語言：英文 `/en/…`、中文 `/zh/…`（所有頁面放在 `app/[lang]/`，語言設定在 `lib/i18n.ts`）。打開 `/` 會依瀏覽器語言自動跳到 `/zh` 或 `/en`（`app/(redirect)/`，`<head>` 裡的 script 在畫面出現前就跳轉，只顯示黑底）。網站內的連結要用 `withLang()` 加上語言。側邊欄的地球圖示之後做成語言切換
 - **側邊欄 logo**：點 logo 回主頁
 - **進站過場動畫**：黑底陽明交大官方中文橫式 logo（`assets/logo/nycu-logo-zh-white.webp`）→ NVR 圖標 ＋ NVR Design Language（淡入再淡出）→ 黑幕淡出進入網站，約 5 秒（`components/Intro.tsx`，時間軸在 `globals.css`）。同一個瀏覽器分頁只播一次，點一下或按任意鍵可跳過，系統開了「減少動態效果」就不播
 - **手機選單**：上方黑色選單列（左 logo、右粉紅漢堡圖示），點開後選單從右側滑出（和漢堡圖示同一側），滑出的選單不放 logo（上方選單列已經有）

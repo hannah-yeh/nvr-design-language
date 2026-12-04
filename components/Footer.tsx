@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto pt-footer-top font-en">
       <Container className="pb-text-image">
-        <hr className="border-gray" />
+        <hr className="border-g5" />
 
         {/* 官網按鈕：粉紅層在下、深灰層在上，露出的 2px 就是粉紅底線 */}
         <a
@@ -30,7 +30,7 @@ export default function Footer() {
           <span aria-hidden="true" className="absolute inset-0 bg-pink" style={{ clipPath: buttonShape }} />
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-card group-hover:bg-linear-to-r group-hover:from-black group-hover:to-black/30"
+            className="absolute inset-0 bg-slate group-hover:bg-linear-to-r group-hover:from-black group-hover:to-d3"
             style={{ clipPath: buttonFillShape }}
           />
           <span className="relative">NVR Official Website</span>
@@ -64,7 +64,7 @@ export default function Footer() {
               </a>
             </div>
             <p className="text-small">
-              <span className="text-gray">©</span> {year} NYCU Racing. All rights reserved.
+              <span className="text-g5">©</span> {year} NYCU Racing. All rights reserved.
             </p>
           </div>
         </div>

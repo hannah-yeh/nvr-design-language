@@ -1,6 +1,7 @@
 // 側邊欄選單和主頁方塊共用的清單，順序就是選單順序；cover 不填會顯示黑底
 import type { StaticImageData } from "next/image";
 import logoCover from "@/assets/covers/logo.webp";
+import colorsCover from "@/assets/covers/colors.webp";
 import typographyCover from "@/assets/covers/typography.webp";
 import resourcesCover from "@/assets/covers/resources.webp";
 import vrCover from "@/assets/covers/vr.webp";
@@ -9,7 +10,7 @@ type NavItem = { label: string; href: string; cover?: StaticImageData };
 
 export const navItems: NavItem[] = [
   { label: "Logo", href: "/logo", cover: logoCover },
-  { label: "Colors", href: "/colors" },
+  { label: "Colors", href: "/colors", cover: colorsCover },
   { label: "Typography", href: "/typography", cover: typographyCover },
   { label: "VR_", href: "/vr", cover: vrCover },
   { label: "Social Media", href: "/social-media" },

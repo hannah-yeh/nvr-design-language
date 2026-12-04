@@ -4,9 +4,6 @@ import IntroShell from "@/components/IntroShell";
 import LogoSvg from "@/components/LogoSvg";
 import nycuLogo from "@/assets/logo/nycu-logo-zh-white.webp";
 
-// 放在 <head>：畫面出現前就判斷這個分頁看過了沒，看過就直接隱藏，不會閃一下
-export const introSeenScript = `(function(){try{var k="nvr-intro-seen";if(sessionStorage.getItem(k)){document.documentElement.classList.add("intro-seen")}else{sessionStorage.setItem(k,"1")}}catch(e){}})()`;
-
 export default function Intro() {
   return (
     <IntroShell>
@@ -19,7 +16,7 @@ export default function Intro() {
       <div className="intro-scene intro-scene-2 absolute inset-0 flex flex-col items-center justify-center gap-4 lg:gap-6">
         <LogoSvg file="nvr-logo_logo.svg" label="" className="w-36 text-pink lg:w-56" />
         <p className="font-en text-[18px] leading-[1.3] font-medium lg:text-[24px]">
-          <span className="text-pink">NVR</span> <span className="text-gray">Design Language</span>
+          <span className="text-pink">NVR</span> <span className="text-g5">Design Language</span>
         </p>
       </div>
     </IntroShell>

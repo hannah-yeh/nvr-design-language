@@ -6,15 +6,31 @@
   /* 顏色（先清空 Tailwind 內建顏色） */
   --color-*: initial;
 
-  --color-black: #000000;
-  --color-surface: #18191b; /* 內容區背景 */
-  --color-white: #ffffff;
+  /* 主色 */
   --color-pink: #d02e8b;
+  --color-black: #000000;
+
+  /* 輔色 */
+  --color-slate: #24272a; /* 深灰藍 */
+  --color-white: #ffffff;
   --color-yellow: #ffd100;
-  --color-gray: #a4a8aa;
-  --color-light-gray: #dfe2e8;
-  --color-card: #2f3237; /* 介面用色：下載卡底色 */
-  --color-error: #f30000; /* 介面用色：錯誤示範的紅色斜線 */
+  --color-blue: #0033a0;
+
+  /* 延伸色階：深灰藍 → 白（G1 就是 slate、G7 就是 white） */
+  --color-g2: #434649;
+  --color-g3: #65676a;
+  --color-g4: #898b8d;
+  --color-g5: #afb0b1;
+  --color-g6: #d6d7d8;
+
+  /* 延伸色階：黑 → 深灰藍（D1 就是 black、D5 就是 slate） */
+  --color-d2: #090a0a;
+  --color-d3: #121415;
+  --color-d4: #1b1d20;
+
+  /* 網站介面用色（不列入品牌色） */
+  --color-surface: #18191b; /* 內容區背景，介於 D3 與 D4 之間 */
+  --color-error: #f30000; /* 錯誤示範的紅色斜線 */
 
   /* 字級（先清空 Tailwind 內建字級，實際字級在下面 @theme inline） */
   --text-*: initial;

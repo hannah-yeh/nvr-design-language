@@ -27,7 +27,7 @@ export default function PageTiles({ lang }: { lang: string }) {
             </div>
 
             {/* 手機版固定 14px，不跟內文一起縮小 */}
-            <p className="bg-card px-5 py-3 font-en text-[14px] leading-loose font-medium tracking-nvr transition-colors group-hover:bg-pink lg:text-body">
+            <p className="bg-slate px-5 py-3 font-en text-[14px] leading-loose font-medium tracking-nvr transition-colors group-hover:bg-pink lg:text-body">
               {item.label}
             </p>
           </>

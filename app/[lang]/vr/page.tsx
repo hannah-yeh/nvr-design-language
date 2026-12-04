@@ -6,9 +6,13 @@ import Heading from "@/components/Heading";
 import VrGenerator, { type VrGeneratorLabels } from "@/components/VrGenerator";
 import cover from "@/assets/covers/vr.webp";
 
-const en: { generator: { title: string; labels: VrGeneratorLabels }; cutouts: { title: string } } = {
+const en: {
+  generator: { title: string; body: string; labels: VrGeneratorLabels };
+  cutouts: { title: string };
+} = {
   generator: {
     title: "NVR Car Logo Generator",
+    body: "When a car model name appears as a key visual or main headline, such as a poster title, a presentation cover, or the main image of a social media post, use the logotype created with this generator.",
     labels: {
       number: "Number",
       color: "Color",
@@ -27,6 +31,7 @@ const en: { generator: { title: string; labels: VrGeneratorLabels }; cutouts: { 
 const zh: typeof en = {
   generator: {
     title: "NVR 車代 Logo 生成器",
+    body: "當車款名稱要作為主視覺或大標題出現時，例如海報主標、簡報封面、社群貼文的主圖，請使用這個生成器產生的標準字。",
     labels: {
       number: "數字",
       color: "顏色",
@@ -54,6 +59,7 @@ export default async function Page({ params }: PageProps<"/[lang]/vr">) {
         {/* 車代 logo 生成器 */}
         <section>
           <Heading>{t.generator.title}</Heading>
+          <p className="mt-heading-body text-body">{t.generator.body}</p>
           <VrGenerator className="mt-text-image" labels={t.generator.labels} />
         </section>
 

@@ -165,7 +165,7 @@ export default function VrGenerator({ labels, className = "" }: { labels: VrGene
         </svg>
       </div>
 
-      <div className="flex flex-col justify-center border-y-4 border-pink bg-card/50 px-4 py-10 lg:px-10 xl:px-8">
+      <div className="flex flex-col justify-center border-y-2 border-pink bg-slate px-4 py-10 lg:px-10 xl:px-8">
         {/* 英文 Orbitron 很寬：字再大、或控制區再窄，英文按鈕會放不下，所以英文頁加寬 */}
         <div className="mx-auto w-full max-w-80 text-[16px] leading-normal font-semibold lg:text-[18px] xl:w-80 lg:[&:lang(en)]:max-w-88 xl:[&:lang(en)]:w-88">
           <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-4 lg:gap-x-8">
@@ -221,7 +221,7 @@ export default function VrGenerator({ labels, className = "" }: { labels: VrGene
                   type="button"
                   aria-pressed={italic === value}
                   onClick={() => setItalic(value)}
-                  className={`py-0.5 transition-colors ${italic === value ? "bg-white/15 text-white" : "text-gray hover:text-white"}`}
+                  className={`py-0.5 transition-colors ${italic === value ? "bg-g2 text-white" : "text-g5 hover:text-white"}`}
                 >
                   {value ? labels.italic : labels.upright}
                 </button>

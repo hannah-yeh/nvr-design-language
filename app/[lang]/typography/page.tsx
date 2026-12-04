@@ -150,9 +150,9 @@ export default async function Page({ params }: PageProps<"/[lang]/typography">) 
           <h2 className="text-heading font-en">{t.orbitron.title}</h2>
 
           <p className="mt-heading-body font-en text-specimen font-medium text-pink [word-spacing:0.3em]">
-            <span className="border-b border-gray/50">{alphabet}</span>
+            <span className="border-b border-g3">{alphabet}</span>
             <br />
-            <span className="border-b border-gray/50 [word-spacing:normal]">{digits}</span>
+            <span className="border-b border-g3 [word-spacing:normal]">{digits}</span>
           </p>
 
           <WeightList className="mt-text-image" text="NYCU Vulpes Racing" font="font-en" />
@@ -306,7 +306,7 @@ function WeightList({ text, font, className = "" }: { text: string; font: string
         // 手機版文字會折行，名稱對齊最後一行
         <li
           key={weight.name}
-          className="flex items-baseline-last justify-between gap-6 border-b border-gray/50 lg:items-baseline"
+          className="flex items-baseline-last justify-between gap-6 border-b border-g3 lg:items-baseline"
         >
           <span className={`text-specimen text-pink ${font} ${weight.className}`}>{text}</span>
           <span className="shrink-0 font-en text-body tracking-nvr">{weight.name}</span>
